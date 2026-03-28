@@ -7,5 +7,9 @@
 
 #ifndef MY
     #define MY
+    #include "stddef.h"
+    #include "string.h"
+    #include "stdlib.h"
+    #include "stdio.h"
 
 #endif /* MY */

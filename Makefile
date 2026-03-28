@@ -5,12 +5,12 @@
 ## Configuration file to automate program compilation.
 ##
 
-NAME = 
+NAME = crocus
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
-SRC 	= 	src/main.c \
+SRC 	= 	src/main.c 
 
 OBJ = 	$(SRC:.c=.o)
 
