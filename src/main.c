@@ -7,9 +7,9 @@
 
 #include "my.h"
 
-int check_data(int number, char *str)
+int check_data(int number, char *str, char *numbers)
 {
-    if (number < 0)
+    if (number == 0 && strcmp(numbers, "0") != 0)
         return 84;
     if (str && strlen(str) == 0)
         return 84;
@@ -19,11 +19,13 @@ int check_data(int number, char *str)
 int try_print(char *str, int number, char *numbers)
 {
     char *buffer = NULL;
-    char *temp = malloc(sizeof(char));
+    char *temp = NULL;
 
-    if (check_data(number, str) != 0) {
+    if (check_data(number, str, numbers) != 0) {
         if (str)
             free(str);
+        if (number)
+            free(numbers);
         return 84;
     }
     for (int i = 0; (uint)i < strlen(numbers); i++) {
@@ -31,7 +33,10 @@ int try_print(char *str, int number, char *numbers)
         buffer = parse_file(temp);
         printf("%s", buffer);
         free(buffer);
+        free(temp);
     }
+    free(numbers);
+    free(str);
     return 0;
 }
 
