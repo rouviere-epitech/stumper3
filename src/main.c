@@ -13,18 +13,34 @@ int check_data(int number, char *str)
         return 84;
     if (str && strlen(str) == 0)
         return 84;
-    if (str)
-        printf("%s %d\n", str, number);
-    else
-        printf("%d\n", number);
     return 0;
 }
 
-int parse_data(int number, char *str, char *argv[])
+int try_print(char *str, int number, char *numbers)
+{
+    char *buffer = NULL;
+    char *temp = malloc(sizeof(char));
+
+    if (check_data(number, str) != 0) {
+        if (str)
+            free(str);
+        return 84;
+    }
+    for (int i = 0; (uint)i < strlen(numbers); i++) {
+        temp = strndup(&numbers[i], 1);
+        buffer = parse_file(temp);
+        printf("%s", buffer);
+        free(buffer);
+    }
+    return 0;
+}
+
+int parse_data(int number, char *str, char *argv[], char *numbers)
 {
     for (int i = 1; argv[i]; i++) {
         if (strcmp(argv[i], "-n") == 0 && argv[i + 1]) {
             number = atoi(argv[i + 1]);
+            numbers = strdup(argv[i + 1]);
             i++;
             continue;
         }
@@ -35,23 +51,18 @@ int parse_data(int number, char *str, char *argv[])
         }
         return 84;
     }
-    if (check_data(number, str) != 0) {
-        if (str)
-            free(str);
-        return 84;
-    } else if (str)
-        free(str);
-    return 0;
+    return try_print(str, number, numbers);
 }
 
 int main(int argc, char *argv[])
 {
     int number = -1;
     char *str = NULL;
+    char *numbers = NULL;
 
     if (argc < 2)
         return 84;
-    if (parse_data(number, str, argv) != 0)
+    if (parse_data(number, str, argv, numbers) != 0)
         return 84;
     return 0;
 }

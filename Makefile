@@ -10,7 +10,8 @@ NAME = crocus
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
-SRC 	= 	src/main.c 
+SRC 	= 	src/main.c \
+		src/parse_file.c
 
 OBJ = 	$(SRC:.c=.o)
 

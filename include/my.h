@@ -11,5 +11,9 @@
     #include "string.h"
     #include "stdlib.h"
     #include "stdio.h"
+    #define SUCCESS 0
+    #define ERROR 84
+
+char *parse_file(const char *filename);
 
 #endif /* MY */
